@@ -1,0 +1,16 @@
+#guard-rewards{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:#060b1bd9;color:#fff4d2;font:15px/1.45 system-ui,"Microsoft YaHei",sans-serif;overflow:auto;touch-action:pan-y;padding:10px;box-sizing:border-box;overscroll-behavior:contain}
+#guard-rewards *{box-sizing:border-box;touch-action:pan-y}
+#guard-rewards section{margin:auto;width:min(510px,100%);max-height:94dvh;overflow:auto;padding:20px;background:linear-gradient(145deg,#192950,#0b142d);border:2px solid #e9ac55;outline:1px solid #703c29;outline-offset:-6px;box-shadow:0 12px 44px #0009;border-radius:10px}
+#guard-rewards h2{color:#ffcf74;font-size:24px;letter-spacing:2px;margin:0}
+#guard-rewards p{margin:8px 0 14px;color:#cad7ea}
+#guard-rewards small{display:block;color:#8be6d2;font-size:13px}
+#guard-rewards .stock{display:flex;gap:13px;flex-wrap:wrap;justify-content:center;color:#ffde93;background:#09122a;border:1px solid #44557a;padding:9px;margin:14px 0;border-radius:5px}
+#guard-rewards .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+#guard-rewards button{font:inherit;color:#fff2d0;cursor:pointer;background:#22385d;border:1px solid #607697;border-radius:6px;text-align:center;padding:11px 5px;width:100%;min-height:44px}
+#guard-rewards button:hover,#guard-rewards button:focus-visible{border-color:#ffd077;background:#2e456e}
+#guard-rewards button strong{font-size:17px;color:#ffdb86}
+#guard-rewards .action{background:#8a333b;border-color:#e3a255;color:#fff4c4;font-weight:bold}
+#guard-rewards .back{margin-top:12px;background:#111f37;color:#c6d7ef}
+#guard-rewards video{display:block;width:100%;margin:12px 0;background:#030612;aspect-ratio:16/9}
+#guard-rewards progress{width:100%;accent-color:#ffcb6f;height:9px}
+@media(max-width:420px){#guard-rewards section{padding:15px}#guard-rewards .stock{font-size:13px;gap:9px}#guard-rewards button strong{font-size:15px}#guard-rewards{font-size:14px}}
