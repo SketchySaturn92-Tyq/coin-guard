@@ -124,7 +124,7 @@ const GODOT_THREADS_ENABLED = false;
 const windows = /Win/i.test(navigator.platform) || /Windows NT/i.test(navigator.userAgent);
 const handheld = /Android|iPhone|iPad|iPod|Mobile|HarmonyOS/i.test(navigator.userAgent)
  || (navigator.maxTouchPoints > 1 && /Mac/i.test(navigator.platform));
-const layout = new URLSearchParams(location.search).get('layout'); if (layout==='desktop' || (layout!=='phone' && (windows || !handheld))) GODOT_CONFIG.args.push('--','desktop');
+const layout = new URLSearchParams(location.search).get('layout'); if(layout==='phone') GODOT_CONFIG.args.push('--','phone'); else if (layout==='desktop' || (layout!=='phone' && (windows || !handheld))) GODOT_CONFIG.args.push('--','desktop');
 const engine = new Engine(GODOT_CONFIG);
 
 (function () {
@@ -212,7 +212,51 @@ const engine = new Engine(GODOT_CONFIG);
 	} else {
 		setStatusMode('progress');
 		if (new URLSearchParams(location.search).has('fast')) {
-            Engine.load("https://sketchysaturn92.com/guard/godot-fc74679e",39514754);
+            function streamPack(engine, size) {
+  const preload = engine.preloadFile.bind(engine);
+  engine.preloadFile = async (file, path) => {
+    if (file !== "index.pck") return preload(file, path);
+    const key = "pack-18c55aced790";
+    const cache = await caches.open(key).catch(() => null);
+    const saved = await cache?.match(file).catch(() => null);
+    if (saved) {
+      const bytes = await saved.arrayBuffer();
+      if (bytes.byteLength === size) return preload(bytes, path);
+    }
+    const bytes = new Uint8Array(size);
+    const chunk = 1024 * 1024;
+    const stop = new AbortController();
+    let next = 0, done = 0;
+    async function worker() {
+      while (next < size) {
+        const start = next;
+        next += chunk;
+        const end = Math.min(size, next) - 1;
+        const response = await fetch(file, {
+          headers: {Range: "bytes=" + start + "-" + end},
+          signal: stop.signal
+        });
+        if (response.status !== 206 || response.headers.get("content-range") !== "bytes " + start + "-" + end + "/" + size) throw Error("Range unavailable");
+        const part = new Uint8Array(await response.arrayBuffer());
+        if (part.length !== end - start + 1) throw Error("Incomplete download");
+        bytes.set(part, start);
+        done += part.length;
+        document.getElementById("loading").textContent = "加载战场 · " + Math.round(done / size * 100) + "%";
+      }
+    }
+    try {
+      await Promise.all(Array.from({length:4},worker));
+      await cache?.put(file,new Response(bytes)).catch(() => {});
+      return preload(bytes, path);
+    } catch {
+      stop.abort();
+      return preload(file, path);
+    }
+  };
+}
+
+            if ("caches" in window) streamPack(engine,GODOT_CONFIG.fileSizes["index.pck"]);
+            Engine.load("https://sketchysaturn92.com/engine-fc74679e",39514754);
         }
         engine.startGame({
 			'onProgress': function (current, total) {
@@ -228,7 +272,7 @@ const engine = new Engine(GODOT_CONFIG);
 			setStatusMode('hidden');
 		}, error => {
             if (new URLSearchParams(location.search).has('fast')) {
-                location.replace(location.pathname);
+                const retry=new URL(location.href); retry.searchParams.delete('fast'); location.replace(retry);
             } else displayFailureNotice(error);
         });
 	}
