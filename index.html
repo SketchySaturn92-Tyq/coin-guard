@@ -124,7 +124,7 @@ const GODOT_THREADS_ENABLED = false;
 const windows = /Win/i.test(navigator.platform) || /Windows NT/i.test(navigator.userAgent);
 const handheld = /Android|iPhone|iPad|iPod|Mobile|HarmonyOS/i.test(navigator.userAgent)
  || (navigator.maxTouchPoints > 1 && /Mac/i.test(navigator.platform));
-if (windows || !handheld) GODOT_CONFIG.args.push('--','desktop');
+const layout = new URLSearchParams(location.search).get('layout'); if (layout==='desktop' || (layout!=='phone' && (windows || !handheld))) GODOT_CONFIG.args.push('--','desktop');
 const engine = new Engine(GODOT_CONFIG);
 
 (function () {
