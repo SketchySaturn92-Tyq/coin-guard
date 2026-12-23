@@ -3,7 +3,7 @@
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
-		<title>招财防线 · 五门守城</title>
+		<title>来财！撕卡推币机 · 五门守城</title>
 		<style>
 html, body, #canvas {
 	margin: 0;
@@ -93,7 +93,7 @@ body {
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="icon.png" />
 <link rel="apple-touch-icon" href="icon.png"/>
 <style>html,body,canvas{touch-action:none;overscroll-behavior:none;user-select:none}</style>
-	<link rel="stylesheet" href="supply.css"><script defer src="supply.js"></script><meta property="og:title" content="招财防线 | Coin Guard">
+	<link rel="stylesheet" href="supply.css"><script defer src="supply.js"></script><meta property="og:title" content="来财！撕卡推币机 | Coin Guard">
     <meta property="og:image" content="https://sketchysaturn92-tyq.github.io/coin-guard/cover.jpg">
     <meta property="og:description" content="开局 24 枚铜钱，你能守住几波？点击直接试玩。">
     <meta name="twitter:card" content="summary_large_image">
@@ -109,7 +109,7 @@ body {
 		</noscript>
 
 		<div id="status">
-			<img src="cover.jpg" style="width:min(92vw,640px,72vh);aspect-ratio:16/9;border-radius:10px" alt="招财防线">
+			<img src="cover.jpg?v=2" style="width:min(92vw,640px,72vh);aspect-ratio:16/9;border-radius:10px" alt="来财！撕卡推币机">
     <div style="margin-top:1em" id="loading">正在准备战场…</div>
     <p>按住投币，左右滑动瞄准<br>Hold to drop coins · Move to aim</p>
     <small>16+ · 免费单机试玩 · 进度保存在本机</small>
@@ -119,12 +119,19 @@ body {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":11428396,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":3315888,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const windows = /Win/i.test(navigator.platform) || /Windows NT/i.test(navigator.userAgent);
 const handheld = /Android|iPhone|iPad|iPod|Mobile|HarmonyOS/i.test(navigator.userAgent)
  || (navigator.maxTouchPoints > 1 && /Mac/i.test(navigator.platform));
 const layout = new URLSearchParams(location.search).get('layout'); if(layout==='phone') GODOT_CONFIG.args.push('--','phone'); else if (layout==='desktop' || (layout!=='phone' && (windows || !handheld))) GODOT_CONFIG.args.push('--','desktop');
+const detectLayout = () => {
+  const params = new URLSearchParams(location.search);
+  const mobile = params.has('adaptive') || params.get('layout')==='phone' || (handheld && !windows && !params.has('layout'));
+  window.guardIsPhone = mobile && window.innerHeight>window.innerWidth;
+};
+detectLayout();
+window.addEventListener("resize",detectLayout);
 const engine = new Engine(GODOT_CONFIG);
 
 (function () {
@@ -216,7 +223,7 @@ const engine = new Engine(GODOT_CONFIG);
   const preload = engine.preloadFile.bind(engine);
   engine.preloadFile = async (file, path) => {
     if (file !== "index.pck") return preload(file, path);
-    const key = "pack-18c55aced790";
+    const key = "pack-f1f13088d468";
     const cache = await caches.open(key).catch(() => null);
     const saved = await cache?.match(file).catch(() => null);
     if (saved) {
