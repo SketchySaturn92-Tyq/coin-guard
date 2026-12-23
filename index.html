@@ -93,8 +93,12 @@ body {
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="icon.png" />
 <link rel="apple-touch-icon" href="icon.png"/>
 <style>html,body,canvas{touch-action:none;overscroll-behavior:none;user-select:none}</style>
-	<link rel="stylesheet" href="supply.css"><script defer src="supply.js"></script><meta name="description" content="一枚铜钱能召来多少援兵？推币、拆卡、守住五道城门。免费浏览器单机试玩。">
-    <style>#status{color:#ffda81;background:#09142a;font:16px system-ui;text-align:center}#status h1{letter-spacing:6px;margin:14px 0}#status p{color:#e3e9ff;line-height:1.8}#status small{color:#9fb3d9}#status-progress{accent-color:#fbc466;max-width:420px;bottom:7%}</style></head>
+	<link rel="stylesheet" href="supply.css"><script defer src="supply.js"></script><meta property="og:title" content="招财防线 | Coin Guard">
+    <meta property="og:image" content="https://sketchysaturn92-tyq.github.io/coin-guard/cover.jpg">
+    <meta property="og:description" content="开局 24 枚铜钱，你能守住几波？点击直接试玩。">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="description" content="一枚铜钱能召来多少援兵？推币、拆卡、守住五道城门。免费浏览器单机试玩。">
+    <style>#status{color:#ffda81;background:#09142a;font:16px system-ui;text-align:center}@media(max-height:550px){#status small,#status p{display:none}}#status p{color:#e3e9ff;line-height:1.8}#status small{color:#9fb3d9}#status-progress{accent-color:#fbc466;max-width:420px;bottom:7%}</style></head>
 	<body>
 		<canvas id="canvas">
 			Your browser does not support the canvas tag.
@@ -105,8 +109,8 @@ body {
 		</noscript>
 
 		<div id="status">
-			<img src="icon.png" width="112" height="112" style="border-radius:24px" alt="">
-    <h1>招财防线</h1><div id="loading">正在准备战场…</div>
+			<img src="cover.jpg" style="width:min(92vw,640px,72vh);aspect-ratio:16/9;border-radius:10px" alt="招财防线">
+    <div style="margin-top:1em" id="loading">正在准备战场…</div>
     <p>按住投币，左右滑动瞄准<br>Hold to drop coins · Move to aim</p>
     <small>16+ · 免费单机试玩 · 进度保存在本机</small>
 			<progress id="status-progress"></progress>
