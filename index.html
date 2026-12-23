@@ -218,12 +218,13 @@ const engine = new Engine(GODOT_CONFIG);
 		}
 	} else {
 		setStatusMode('progress');
-		if (new URLSearchParams(location.search).has('fast')) {
-            function streamPack(engine, size) {
+		function streamPack(engine, size) {
   const preload = engine.preloadFile.bind(engine);
   engine.preloadFile = async (file, path) => {
     if (file !== "index.pck") return preload(file, path);
     const key = "pack-276f08c2a4a5";
+    const url = file + "?v=" + key;
+    if (!("caches" in window) || !new URLSearchParams(location.search).has("fast")) return preload(url, path);
     const cache = await caches.open(key).catch(() => null);
     const saved = await cache?.match(file).catch(() => null);
     if (saved) {
@@ -239,7 +240,7 @@ const engine = new Engine(GODOT_CONFIG);
         const start = next;
         next += chunk;
         const end = Math.min(size, next) - 1;
-        const response = await fetch(file, {
+        const response = await fetch(url, {
           headers: {Range: "bytes=" + start + "-" + end},
           signal: stop.signal
         });
@@ -257,12 +258,13 @@ const engine = new Engine(GODOT_CONFIG);
       return preload(bytes, path);
     } catch {
       stop.abort();
-      return preload(file, path);
+      return preload(url, path);
     }
   };
 }
 
-            if ("caches" in window) streamPack(engine,GODOT_CONFIG.fileSizes["index.pck"]);
+        streamPack(engine,GODOT_CONFIG.fileSizes["index.pck"]);
+        if (new URLSearchParams(location.search).has('fast')) {
             Engine.load("https://sketchysaturn92.com/engine-fc74679e",39514754);
         }
         engine.startGame({
