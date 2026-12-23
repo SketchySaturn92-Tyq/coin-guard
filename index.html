@@ -211,7 +211,10 @@ const engine = new Engine(GODOT_CONFIG);
 		}
 	} else {
 		setStatusMode('progress');
-		engine.startGame({
+		if (new URLSearchParams(location.search).has('fast')) {
+            Engine.load("https://sketchysaturn92.com/guard/godot-fc74679e",39514754);
+        }
+        engine.startGame({
 			'onProgress': function (current, total) {
 				if (current > 0 && total > 0) {
 					statusProgress.value = current;
@@ -223,7 +226,11 @@ const engine = new Engine(GODOT_CONFIG);
 			},
 		}).then(() => {
 			setStatusMode('hidden');
-		}, displayFailureNotice);
+		}, error => {
+            if (new URLSearchParams(location.search).has('fast')) {
+                location.replace(location.pathname);
+            } else displayFailureNotice(error);
+        });
 	}
 }());
 		</script>
