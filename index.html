@@ -119,7 +119,7 @@ body {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":3317104,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":3391312,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const windows = /Win/i.test(navigator.platform) || /Windows NT/i.test(navigator.userAgent);
 const handheld = /Android|iPhone|iPad|iPod|Mobile|HarmonyOS/i.test(navigator.userAgent)
@@ -222,7 +222,7 @@ const engine = new Engine(GODOT_CONFIG);
   const preload = engine.preloadFile.bind(engine);
   engine.preloadFile = async (file, path) => {
     if (file !== "index.pck") return preload(file, path);
-    const key = "pack-276f08c2a4a5";
+    const key = "pack-11559a8e8c60";
     const url = file + "?v=" + key;
     if (!("caches" in window) || !new URLSearchParams(location.search).has("fast")) return preload(url, path);
     const cache = await caches.open(key).catch(() => null);
